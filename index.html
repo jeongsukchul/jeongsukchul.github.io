@@ -90,7 +90,10 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
 <figcaption>Success rate over object mass and friction. The hardest corner improves from 12% to 64%.</figcaption></figure>
 
 <h4>Picking under a safety constraint</h4>
-<p><b>Result.</b> The worst-10% drop cost falls from 18.8 to 11.2 and success on the hardest objects rises from 3.0% to 10.7%, while overall success falls from 71.9% to 62.9%. The method trades average performance for tail safety.</p>
+<p><b>What is different.</b> The task and the robot are the same as above. The safe setting adds two limits that the policy must respect while it learns: how long the object may fall after slipping out of the grip, and how long the hand may press hard on the table. A policy trained without limits succeeds more often but drops objects and pushes on the table freely; with the limits it gives up some success to stay within them.</p>
+<figure><img src="assets/safe_setting.png" alt="Diagram of the picking task and the two safety limits, with bar charts comparing a policy trained without limits and one trained with limits" loading="lazy">
+<figcaption>Top: the task and the two added limits. Bottom: the effect of the limits alone, with uniform randomization on both sides.</figcaption></figure>
+<p><b>Result (uniform randomization against RSDR, both with the limits).</b> The worst-10% drop cost falls from 18.8 to 11.2 and success on the hardest objects rises from 3.0% to 10.7%, while overall success falls from 71.9% to 62.9%. The method trades average performance for tail safety.</p>
 <figure><video controls muted loop playsinline preload="metadata" poster="assets/safe_manipulation.jpg"><source src="assets/safe_manipulation.mp4" type="video/mp4"></video>
 <figcaption>A heavy object under the safety constraint. Left: uniform randomization. Right: RSDR. This is a selected trial where the two differ: in this condition the uniform policy reached the target in 1% of 128 trials and RSDR in 24%.</figcaption></figure>
 <figure><img src="assets/safepick_curves.png" alt="Learning curves of hard-object success and tail drop cost" loading="lazy">
