@@ -101,6 +101,8 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
 <summary><b>Risk-aware autonomous racing</b><span>Safe RL</span></summary>
 <p>A 1/10-scale race car must drive fast without leaving the track while tire and vehicle properties vary. A cost-driven sampler trains more on the physical conditions where collisions occur, and a constrained learner holds the collision rate to a budget.</p>
 <p><b>Result.</b> With a 5% collision budget, the collision rate falls from 7.03% to 0.68% and return rises by 3.0% (seven training seeds). The reduction holds across two constrained learners.</p>
+<figure><video controls muted loop playsinline preload="metadata" poster="assets/racing.jpg"><source src="assets/racing.mp4" type="video/mp4"></video>
+<figcaption>Top view of one track, played at about 4× speed. Each dot is a car with different tire and vehicle properties; both sides use the same 64 cars. These two policies were retrained for this video, one training seed per method, so they are an illustration and not the seven-seed result above. In this pair both stayed under 1% collisions over 10,240 test episodes (0.40% uniform, 0.68% RSDR), and they differ in speed: the uniform policy averaged 0.76 laps in 123 s and the RSDR policy 1.36 laps.</figcaption></figure>
 <figure><img src="assets/f1_collision_bars.png" alt="Mean collision rates for uniform randomization and cost-driven RSDR in three settings" loading="lazy">
 <figcaption>Mean collision rate over seven training seeds.</figcaption></figure>
 </details>
