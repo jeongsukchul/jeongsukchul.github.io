@@ -11,6 +11,11 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+.who{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.who img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--line);flex:none}
+.who div{flex:1;min-width:260px}
+video{width:100%;height:auto;border-radius:8px;display:block;background:#0e1620}
+h4{margin:26px 0 4px;font-size:1rem}
 h1{font-size:2.3rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
 h2{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:8px;margin:64px 0 20px}
 h3{font-size:1.4rem;line-height:1.25;margin:44px 0 4px;letter-spacing:-.01em}
@@ -50,8 +55,10 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
 <body>
 <main>
 <header>
+  <div class="who"><img src="assets/profile.jpg" alt="Portrait of Sukchul Jeong" width="132" height="132"><div>
   <h1>Sukchul Jeong</h1>
   <p class="sub">Ph.D. student (integrated M.S./Ph.D.), Electrical and Computer Engineering, Seoul National University<br>Advisor: Prof. Insoon Yang · B.S. in Mechanical Engineering, SNU</p>
+  </div></div>
   <p>I work on robot learning that stays reliable when the physics is uncertain: learned domain randomization, GPU-parallel simulation, and evaluation that measures the tail of performance as well as the mean.</p>
   <nav>
     <a class="primary" href="assets/Sukchul_Jeong_CV.pdf">CV (PDF)</a>
@@ -70,19 +77,22 @@ footer{margin-top:70px;padding-top:18px;border-top:1px solid var(--line);font-si
 <p class="note">Work in progress and not yet published. Select a project to see a summary and current results.</p>
 
 <details>
-<summary><b>Robust robot-arm manipulation</b><span>GPU-parallel simulation</span></summary>
-<p>RSDR applied to a Franka FR3 arm picking up objects whose mass, friction and actuation vary widely. The learned sampler concentrates training on heavy, slippery objects that uniform randomization rarely masters.</p>
+<summary><b>Robust and safe robot-arm manipulation</b><span>GPU-parallel simulation · constrained RL</span></summary>
+<p>RSDR applied to a Franka FR3 arm picking up objects whose mass, friction and actuation vary widely. The learned sampler concentrates training on heavy, slippery objects that uniform randomization rarely masters. A second study adds safety costs, such as dropping the object, held to a budget by a constrained learner.</p>
+
+<h4>Robust picking</h4>
 <p><b>Result.</b> Average return is unchanged, the worst-10% return improves by 19.3%, and success in the hardest region rises from 24.7% to 75.4% (three training seeds).</p>
+<figure><video controls muted loop playsinline preload="metadata" poster="assets/manipulation.jpg"><source src="assets/manipulation.mp4" type="video/mp4"></video>
+<figcaption>The same heavy, slippery object and the same start for both policies. Left: uniform randomization. Right: RSDR. In this condition the uniform policy reached the target in 0% of 128 trials and RSDR in 80%.</figcaption></figure>
 <figure><img src="assets/fr3_tails.png" alt="Bar charts comparing no randomization, uniform randomization and RSDR on tail return and tail success" loading="lazy">
 <figcaption>Bars are three-seed means; points are training seeds.</figcaption></figure>
 <figure><img src="assets/fr3_success_map.png" alt="Success-rate maps over object mass and friction for uniform randomization and RSDR" loading="lazy">
 <figcaption>Success rate over object mass and friction. The hardest corner improves from 12% to 64%.</figcaption></figure>
-</details>
 
-<details>
-<summary><b>Safety-constrained manipulation</b><span>Constrained RL</span></summary>
-<p>The same task with safety costs, such as dropping the object, held to a budget by a constrained learner. The question is how risk-sensitive sampling interacts with a safety constraint.</p>
+<h4>Picking under a safety constraint</h4>
 <p><b>Result.</b> The worst-10% drop cost falls from 18.8 to 11.2 and success on the hardest objects rises from 3.0% to 10.7%, while overall success falls from 71.9% to 62.9%. The method trades average performance for tail safety.</p>
+<figure><video controls muted loop playsinline preload="metadata" poster="assets/safe_manipulation.jpg"><source src="assets/safe_manipulation.mp4" type="video/mp4"></video>
+<figcaption>A heavy object under the safety constraint. Left: uniform randomization. Right: RSDR. This is a selected trial where the two differ: in this condition the uniform policy reached the target in 1% of 128 trials and RSDR in 24%.</figcaption></figure>
 <figure><img src="assets/safepick_curves.png" alt="Learning curves of hard-object success and tail drop cost" loading="lazy">
 <figcaption>Three-seed mean with min–max band.</figcaption></figure>
 </details>
